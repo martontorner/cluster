@@ -1,0 +1,6 @@
+dependencies:
+- name: gateway
+  repository: https://istio-release.storage.googleapis.com/charts/
+  version: 1.27.3
+digest: sha256:9d7ba8ef9dfd4d110857748a9e34302140a8b0d1bc4f5b966cc0fd82054b2815
+generated: "2025-10-26T22:18:50.790939+01:00"

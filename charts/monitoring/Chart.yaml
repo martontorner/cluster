@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: monitoring
+version: 78.5.0
+description: A Helm Chart for Kube Prometheus Stack
+
+type: application
+appVersion: "v0.86.1"
+
+dependencies:
+  - name: kube-prometheus-stack
+    version: 78.5.0
+    repository: "oci://ghcr.io/prometheus-community/charts"

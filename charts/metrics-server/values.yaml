@@ -1,0 +1,11 @@
+metrics-server:
+  replicas: 2
+
+  # TODO: these should be removed and a custom optional policy should be created instead with kyverno for local (docker-desktop) installations
+  defaultArgs:
+    - --cert-dir=/tmp
+    - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+    - --kubelet-use-node-status-port
+    - --metric-resolution=15s
+    # The ones above are defaults, the ones below are custom
+    - --kubelet-insecure-tls

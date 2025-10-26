@@ -1,0 +1,6 @@
+dependencies:
+- name: kube-prometheus-stack
+  repository: oci://ghcr.io/prometheus-community/charts
+  version: 78.5.0
+digest: sha256:c85e6b9e7bc19811b1801e56d4fd9b049932e2472f2b1fc1046e69293b4a0492
+generated: "2025-10-26T20:34:03.223071+01:00"

@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: istio-gateway
+version: 1.27.3
+description: A Helm Chart for Istio Gateway
+
+type: application
+appVersion: "1.27.3"
+
+dependencies:
+  - name: gateway
+    version: 1.27.3
+    repository: "https://istio-release.storage.googleapis.com/charts/"

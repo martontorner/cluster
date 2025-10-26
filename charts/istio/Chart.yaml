@@ -1,0 +1,16 @@
+apiVersion: v2
+
+name: istio
+version: 1.27.3
+description: A Helm Chart for Istio
+
+type: application
+appVersion: "1.27.3"
+
+dependencies:
+  - name: base
+    version: 1.27.3
+    repository: "https://istio-release.storage.googleapis.com/charts/"
+  - name: istiod
+    version: 1.27.3
+    repository: "https://istio-release.storage.googleapis.com/charts/"

@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: kyverno
+version: 3.5.2
+description: A Helm Chart for Kyverno
+
+type: application
+appVersion: "v1.15.2"
+
+dependencies:
+  - name: kyverno
+    version: 3.5.2
+    repository: "oci://ghcr.io/kyverno/charts"

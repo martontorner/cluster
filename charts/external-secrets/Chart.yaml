@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: external-secrets
+version: 0.20.4
+description: A Helm Chart for External Secrets Operator
+
+type: application
+appVersion: "v0.20.4"
+
+dependencies:
+  - name: external-secrets
+    version: 0.20.4
+    repository: "oci://ghcr.io/external-secrets/charts"

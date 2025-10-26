@@ -1,0 +1,85 @@
+repositories:
+  # Istio
+  - name: istio
+    url: https://istio-release.storage.googleapis.com/charts/
+  # Ingress NGINX
+  - name: ingress-nginx
+    url: https://kubernetes.github.io/ingress-nginx/
+  # Elastic
+  - name: elastic
+    url: https://helm.elastic.co
+  # Metrics Server
+  - name: metrics-server
+    url: https://kubernetes-sigs.github.io/metrics-server/
+
+releases:
+  # Management
+  - name: kyverno
+    chart: ./charts/kyverno
+    namespace: kyverno
+
+  # Certificates / TLS
+  - name: cert-manager
+    chart: ./charts/cert-manager
+    namespace: cert-manager
+    needs:
+      - kyverno/kyverno
+
+  # Networking
+  - name: ingress-nginx
+    chart: ./charts/ingress-nginx
+    namespace: ingress-nginx
+    needs:
+      - kyverno/kyverno
+      - cert-manager/cert-manager
+  - name: istio
+    chart: ./charts/istio
+    namespace: istio-system
+    needs:
+      - kyverno/kyverno
+      - cert-manager/cert-manager
+  - name: istio-gateway
+    chart: ./charts/istio-gateway
+    namespace: ingress-istio
+    needs:
+      - kyverno/kyverno
+      - cert-manager/cert-manager
+      - istio-system/istio
+
+  # Logs
+  - name: elastic-operator
+    chart: ./charts/elastic-operator
+    namespace: elastic-system
+    needs:
+      - kyverno/kyverno
+      - ingress-nginx/ingress-nginx
+      - istio-system/istio
+  - name: elastic-stack
+    chart: ./charts/elastic-stack
+    namespace: elastic-stack
+    needs:
+      - kyverno/kyverno
+      - ingress-nginx/ingress-nginx
+      - istio-system/istio
+      - elastic-system/elastic-operator
+
+  # Metrics
+  - name: metrics-server
+    chart: ./charts/metrics-server
+    namespace: kube-system
+    needs:
+      - kyverno/kyverno
+  - name: monitoring
+    chart: ./charts/monitoring
+    namespace: monitoring
+    needs:
+      - kyverno/kyverno
+
+  # TODO: / OTEL / etc.
+
+  # Secrets
+  - name: external-secrets
+    chart: ./charts/external-secrets
+    namespace: external-secrets
+    needs:
+      - kyverno/kyverno

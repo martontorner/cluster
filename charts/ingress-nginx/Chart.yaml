@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: ingress-nginx
+version: 4.13.3
+description: A Helm Chart for Ingress NGINX Controller
+
+type: application
+appVersion: "1.13.3"
+
+dependencies:
+  - name: ingress-nginx
+    version: 4.13.3
+    repository: "https://kubernetes.github.io/ingress-nginx"

@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: metrics-server
+version: 3.13.0
+description: A Helm Chart for Metrics Server
+
+type: application
+appVersion: "0.8.0"
+
+dependencies:
+  - name: metrics-server
+    version: 3.13.0
+    repository: "https://kubernetes-sigs.github.io/metrics-server/"

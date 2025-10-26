@@ -1,0 +1,13 @@
+apiVersion: v2
+
+name: elastic-stack
+version: 0.16.0
+description: A Helm Chart for ECK Stack
+
+type: application
+appVersion: "0.16.0"
+
+dependencies:
+  - name: eck-stack
+    version: 0.16.0
+    repository: "https://helm.elastic.co"

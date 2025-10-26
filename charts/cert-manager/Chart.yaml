@@ -1,0 +1,19 @@
+apiVersion: v2
+
+name: cert-manager
+version: 1.19.1
+description: A Helm Chart for Cert Manager
+
+type: application
+appVersion: "v1.19.1"
+
+dependencies:
+  - name: cert-manager
+    version: 1.19.1
+    repository: "oci://quay.io/jetstack/charts"
+  # TODO: Enable when solved compatibility issues with Docker Desktop Kubernetes
+  # Error: failed to start container "cert-manager-csi-driver": Error response from daemon: path /var/lib/cert-manager-csi-driver is mounted on /var/lib but it is not a shared mount
+  # - name: cert-manager-csi-driver
+  #   version: 0.11.1
+  #   repository: "oci://quay.io/jetstack/charts"
+  # TODO: https://cert-manager.io/docs/usage/istio-csr/installation/
